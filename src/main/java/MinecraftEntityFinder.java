@@ -16,14 +16,24 @@ import com.google.gson.JsonObject;
 public class MinecraftEntityFinder {
 
     public static void main(String[] args) {
-        try (Scanner scanner = new Scanner(System.in)) {
+		String encoding = System.getProperty("console.encoding");
+        if (encoding == null) {
+            if (System.getProperty("os.name").toLowerCase().contains("windows")) {
+                encoding = "CP866"; // Default encoding for Russian Windows console
+            } else {
+                encoding = "UTF-8";
+            }
+        }
+		
+        try (Scanner scanner = new Scanner(System.in, encoding)) {
             // Запрашиваем путь к папке мира
-            System.out.println("Введите путь к папке мира Minecraft (например, C:\\Server\\world): ");
+            System.out.print("Введите путь к папке мира Minecraft (например, C:\\Server\\world): ");
             String worldPath = scanner.nextLine().trim();
 
             // Запрашиваем имя сущности
-            //System.out.println("Введите имя сущности для поиска: ");
-            String targetName = "Толик";//scanner.nextLine().trim();
+            System.out.print("Введите имя сущности для поиска: ");
+            String targetName = scanner.nextLine().trim();
+			System.out.println("Ищем entity " + targetName);
 
             // Проверяем существование папки региона
             File regionFolder = new File(worldPath, "entities");
